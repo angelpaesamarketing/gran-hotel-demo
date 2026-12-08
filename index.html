@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gran Hotel · Zaragoza — demo no oficial</title>
+<meta name="description" content="Demo no oficial sobre el Gran Hotel de Zaragoza (Joaquín Costa 5, 1929). Recorre la fachada planta a planta y entra en cada habitación y cada salón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="lg">
+    <b>GRAN HOTEL</b><span>Demo no oficial</span>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>GRAN HOTEL</b><span>Demo · no oficial</span></a>
+    <nav>
+      <a href="#explorar">La fachada</a>
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#edificio">El edificio</a>
+      <a href="#servicios">Espacios</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+    <button class="btn btn-ghost btn-sm cart-pill" id="cartBtn">Mi reserva <b id="cartCount" hidden>0</b></button>
+    <button class="btn btn-pri btn-sm" id="bookBtn">Reservar</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ EXPLORADOR 3D ============ -->
+<div class="stage" id="explorar">
+  <div id="hotelVisor"></div>
+  <div class="sel" id="sel" aria-live="polite"></div>
+  <div class="stage-top"></div>
+  <div class="stage-grad"></div>
+  <div class="stage-izq"></div>
+
+  <div class="hero-copy">
+    <p class="eyebrow">Calle Joaquín Costa 5 · Zaragoza</p>
+    <h1>Elige tu ventana <br>en la fachada de 1929.</h1>
+    <p>Pasa el ratón por el edificio: cada planta se enciende y cada habitación se ilumina. Haz clic en una ventana y entras dentro. La puerta lleva al vestíbulo, a la Rotonda, al restaurante y a los salones.</p>
+    <div class="hint"><i></i> Pasa el ratón por las ventanas · clic para entrar</div>
+    <p class="hero-note">Visualización conceptual · demo no oficial</p>
+  </div>
+
+  <div class="floors" id="floors"></div>
+
+  <div class="legend">
+    <span><i style="background:#2F6F52"></i> Disponible</span>
+    <span><i style="background:#A77C36"></i> Últimas plazas</span>
+    <span><i style="background:#8E3F3F"></i> Ocupada</span>
+  </div>
+
+  <div class="stage-tools">
+    <button class="btn btn-ghost btn-sm" id="resetView">Vista general</button>
+    <button class="btn btn-ghost btn-sm" id="autoTour">Recorrido</button>
+  </div>
+
+  <form class="searchbar" id="searchbar">
+    <div class="f"><label>Entrada</label><input type="date" id="fIn"></div>
+    <div class="f"><label>Salida</label><input type="date" id="fOut"></div>
+    <div class="f"><label>Huéspedes</label>
+      <select id="fGuests"><option>1 adulto</option><option selected>2 adultos</option><option>2 adultos + 1 niño</option><option>3 adultos</option><option>4 adultos</option></select>
+    </div>
+    <div class="f"><label>Categoría</label>
+      <select id="fType"><option value="">Todas</option><option value="superior">Superior</option><option value="premium">Premium</option><option value="junior">Junior Suite</option><option value="familiar">Familiar comunicada</option></select>
+    </div>
+    <button class="btn btn-pri" type="submit">Ver disponibilidad</button>
+  </form>
+</div>
+
+<!-- ============ HABITACIONES ============ -->
+<section id="habitaciones" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cuatro categorías</p>
+      <h2>Elige en qué planta quieres despertarte</h2>
+      <p>Superiores en las plantas bajas, Premium con balcón en la tercera y la cuarta y Junior Suites bajo los arquillos del ático. En los extremos de las alas, las familiares comunicadas. Cada una se recorre por dentro: dormitorio, detalle y baño.</p>
+    </div>
+    <div class="rooms" id="roomCards"></div>
+  </div>
+</section>
+
+<!-- ============ EL EDIFICIO ============ -->
+<section id="edificio">
+  <div class="wrap">
+    <div class="band reveal">
+      <div class="im" id="bandImg"></div>
+      <div class="tx">
+        <p class="eyebrow">El edificio</p>
+        <h2>Hormigón armado de 1927, piedra de 1929 y una rotonda bajo cúpula</h2>
+        <p>Antonio Rubio proyectó en 1927 una planta en U sobre un solar de unos 1.600 m², con el chaflán girado 45° hacia el cruce. Basamento de piedra almohadillada con pilastras toscanas, cuatro plantas de orden gigante, un ático de arquillos de ladrillo y un alero de madera de más de un metro de vuelo.</p>
+        <p>En la fachada que acabas de recorrer se cuentan doce ejes: siete a la izquierda del chaflán y cuatro a la derecha, con miradores que vuelan sobre la calle, los óculos del basamento y la puerta de medio punto bajo la marquesina.</p>
+        <div class="stats">
+          <div><b>60</b><span>Habitaciones</span></div>
+          <div><b>12</b><span>Ejes de fachada</span></div>
+          <div><b>1929</b><span>Apertura</span></div>
+          <div><b>23 m</b><span>A cornisa</span></div>
+        </div>
+        <div class="ficha" id="ficha"></div>
+        <p class="nota">Demo no oficial con fines de demostración. No está asociada ni autorizada por el hotel ni por su cadena; precios, disponibilidad y reservas son ficticios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Recorre el hotel por dentro</p>
+      <h2>De la puerta de medio punto a la lámpara de la Rotonda</h2>
+      <p>Ocho espacios para entrar, mirar alrededor y pasar de uno a otro. O deja que la visita guiada los recorra sola.</p>
+    </div>
+    <div class="espacios reveal" id="espacios"></div>
+    <div class="feats reveal" id="feats"></div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Galería</p>
+      <h2>El hotel, de la calle a la habitación</h2>
+      <p>Las mismas imágenes por las que se mueve el recorrido. Son visualizaciones conceptuales, no fotografías documentales.</p>
+    </div>
+    <div class="gal reveal" id="gal"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="alt">
+  <div class="wrap">
+    <div class="band reveal">
+      <div class="tx">
+        <p class="eyebrow">Reservas</p>
+        <h2>¿Hablamos?</h2>
+        <p>Formulario de demostración: no se envía nada a ningún sitio y nada se guarda fuera de tu navegador.</p>
+        <form id="contactForm" style="margin-top:22px;max-width:420px">
+          <div class="row2">
+            <div class="field"><label>Nombre</label><input required name="n" placeholder="Tu nombre"></div>
+            <div class="field"><label>Teléfono</label><input name="t" placeholder="+34 ..."></div>
+          </div>
+          <div class="field"><label>Email</label><input required type="email" name="e" placeholder="tu@email.com"></div>
+          <div class="field"><label>Mensaje</label><textarea name="m" rows="3" placeholder="Fechas, número de personas, lo que necesites"></textarea></div>
+          <button class="btn btn-pri" type="submit">Enviar consulta</button>
+        </form>
+      </div>
+      <div class="im" id="bandImg2"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand" style="margin-bottom:14px"><b style="color:#fff">GRAN HOTEL</b><span style="color:rgba(255,255,255,.55)">Demo · no oficial</span></div>
+        <p style="font-size:13px;opacity:.75;max-width:300px">Demo no oficial sobre el edificio de Calle Joaquín Costa 5, Zaragoza. Proyecto de demostración.</p>
+      </div>
+      <div><h4>La web</h4><ul><li><a href="#explorar">La fachada</a></li><li><a href="#habitaciones">Habitaciones</a></li><li><a href="#edificio">El edificio</a></li><li><a href="#galeria">Galería</a></li><li><a href="#explorar" id="demoBtn">Demo automática</a></li></ul></div>
+      <div><h4>Recorrido</h4><ul><li><a href="#servicios">La Rotonda</a></li><li><a href="#servicios">Restaurante y desayuno</a></li><li><a href="#servicios">Salones y gimnasio</a></li></ul></div>
+      <div><h4>Aviso</h4><ul><li><a href="#edificio">No oficial</a></li><li><a href="#contacto">Precios ficticios</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>Demo no oficial · sin relación con el hotel ni con su cadena. Imágenes conceptuales; precios y disponibilidad inventados.</span>
+      <span>Las marcas que aparecen en las imágenes pertenecen a sus titulares</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ VISTA DE HABITACIÓN ============ -->
+<div class="roomview" id="roomview">
+  <div class="rv-3d">
+    <div id="espVisor"></div>
+    <button class="btn btn-ghost btn-sm rv-back" id="rvBack">← Volver a la fachada</button>
+    <div class="rv-badge"><b id="rvNum">—</b><span id="rvFloor"></span></div>
+    <div class="esp-info"><p class="eyebrow" id="espPaso"></p><h2 id="espNombre"></h2><p id="espLema"></p></div>
+    <p class="esp-nota" id="espNota" aria-live="polite"></p>
+    <nav class="esp-nav" id="espNav" aria-label="Vistas"></nav>
+    <div class="rv-drag">Arrastra para mirar alrededor · rueda para acercar</div>
+  </div>
+  <aside class="rv-panel" id="rvPanel"></aside>
+</div>
+
+<!-- ============ CAJÓN DE RESERVA ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-h"><h3>Tu reserva</h3><button class="btn btn-ghost btn-sm" id="drClose">Cerrar</button></div>
+  <div class="dr-b" id="drBody"></div>
+  <div class="dr-f" id="drFoot"></div>
+</aside>
+
+<div class="lb" id="lb"><span class="cl">×</span><img alt=""><div class="cap"></div></div>
+<div class="tip" id="tip"></div>
+<div class="toasts" id="toasts"></div>
+<div class="velo" id="velo"></div>
+<div class="disclaimer"><i></i> Visualización conceptual · demo no oficial, no es la web del hotel</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
